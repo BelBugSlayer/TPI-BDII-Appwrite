@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appwrite | Presentacion Base de Datos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio">
+      <span class="brand-mark">A</span>
+      <span>Appwrite</span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#que-es">Qué es</a>
+      <a href="#datos">Modelo de datos</a>
+      <a href="#seguridad">Seguridad</a>
+      <a href="#proyecto">Mini proyecto</a>
+      <a href="#demo">Demo</a>
+      <a href="#cierre">Cierre</a>
+    </nav>
+    <button class="ghost" id="presentMode" type="button">Modo exposicion</button>
+  </header>
+
+  <main>
+    <section class="hero slide" id="inicio" data-title="Inicio">
+      <div class="hero-copy">
+        <p class="eyebrow">Base de Datos II | Trabajo práctico I</p>
+        <h1><span class="hero-title-badge">Appwrite</span></h1>
+        <p class="hero-subtitle">Backend open source para construir aplicaciones completas</p>
+        <p class="lead">Una plataforma que combina base de datos, autenticación, archivos, funciones, realtime y hosting desde una misma consola.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#demo">Ver demo en vivo</a>
+        </div>
+        <p class="members">Integrantes: Gonzalez Loto Maria Belén y Herrera Mariela Verónica</p>
+      </div>
+      <div class="product-shot" aria-label="Captura recreada de la consola de Appwrite">
+        <div class="window-bar">
+          <span></span><span></span><span></span>
+          <strong>Appwrite Console</strong>
+        </div>
+        <div class="console-grid">
+          <aside>
+            <b>Proyecto</b>
+            <span class="active">Databases</span>
+            <span>Auth</span>
+            <span>Storage</span>
+            <span>Functions</span>
+            <span>Realtime</span>
+          </aside>
+          <div class="console-main">
+            <div class="metric-row">
+              <div><small>Database</small><b>turnos_lab</b></div>
+              <div><small>Collection</small><b>reservas</b></div>
+              <div><small>Docs</small><b>4</b></div>
+            </div>
+            <div class="table">
+              <div class="thead"><span>alumno</span><span>recurso</span><span>estado</span></div>
+              <div><span>Belén</span><span>Notebook 03</span><span class="tag ok">confirmado</span></div>
+              <div><span>Mariela</span><span>Proyector</span><span class="tag warn">pendiente</span></div>
+              <div><span>Lucas</span><span>Notebook 01</span><span class="tag ok">confirmado</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="caption">Captura recreada para explicar la plataforma.</p>
+      </div>
+    </section>
+
+    <section class="slide split" id="que-es" data-title="Que es">
+      <div>
+        <p class="eyebrow">Problema</p>
+        <h2>Crear una app no es solo elegir una base de datos.</h2>
+        <p>En un proyecto real también hacen falta usuarios, permisos, archivos, codigo de servidor, APIs y actualizaciones en tiempo real. Appwrite empaqueta esas piezas para que el equipo se concentre en construir la aplicacion.</p>
+      </div>
+      <div class="stack-map">
+        <article><b>Auth</b><span>registro, login, sesiones y OAuth</span></article>
+        <article><b>Databases</b><span>colecciones, documentos, atributos e indices</span></article>
+        <article><b>Storage</b><span>archivos, imagenes, permisos y previews</span></article>
+        <article><b>Functions</b><span>logica backend ejecutada por eventos</span></article>
+        <article><b>Realtime</b><span>pantallas que reaccionan a cambios</span></article>
+        <article><b>Sites</b><span>deploy de sitios conectados al backend</span></article>
+      </div>
+    </section>
+
+    <section class="slide" id="datos" data-title="Modelo de datos">
+      <div class="section-head">
+        <p class="eyebrow">Base de datos</p>
+        <h2>Appwrite permite modelar datos desde consola y consumirlos por API.</h2>
+        <p>La documentacion actual presenta TablesDB con tablas, columnas y filas; la API de colecciones/documentos sigue disponible. Para la demo usaremos documentos JSON.</p>
+      </div>
+      <div class="concept-grid">
+        <article class="concept-card">
+          <span>1</span>
+          <h3>Database</h3>
+          <p>Contenedor principal del proyecto. Ejemplo: <code>turnos_lab</code>.</p>
+        </article>
+        <article class="concept-card">
+          <span>2</span>
+          <h3>Table / Collection</h3>
+          <p>Grupo de registros con estructura similar. Ejemplo: <code>reservas</code>.</p>
+        </article>
+        <article class="concept-card">
+          <span>3</span>
+          <h3>Attributes</h3>
+          <p>Campos validados: alumno, recurso, fecha, hora, estado.</p>
+        </article>
+        <article class="concept-card">
+          <span>4</span>
+          <h3>Row / Document</h3>
+          <p>Registro que puede consumirse como JSON desde la API.</p>
+      </article>
+      </div>
+      <pre class="json-sample"><code>{
+  "$id": "reserva_001",
+  "alumno": "Belén",
+  "recurso": "Notebook 03",
+  "fecha": "2026-06-08",
+  "hora": "10:00",
+  "estado": "confirmado"
+}</code></pre>
+    </section>
+
+    <section class="slide dark" id="aclaracion" data-title="Enfoque">
+      <div class="section-head">
+        <p class="eyebrow">Enfoque para Base de Datos</p>
+        <h2>Dónde encaja Appwrite dentro de una aplicación.</h2>
+        <p>Appwrite no es solamente un motor de base de datos: es una plataforma backend que incluye una capa de datos y la conecta con usuarios, permisos, archivos, funciones y eventos en tiempo real.</p>
+      </div>
+      <div class="diagram-panels">
+        <article><b>Modelo de datos</b><span>Organiza la información en databases, tables, columns y rows; también mantiene compatibilidad con la API legacy de colecciones y documentos.</span></article>
+        <article><b>Acceso seguro</b><span>Los datos pueden protegerse con permisos por usuario, rol, equipo o acceso público controlado.</span></article>
+        <article><b>Integración real</b><span>La app consume datos mediante SDK, REST o GraphQL, sin tener que programar desde cero todo el backend.</span></article>
+      </div>
+    </section>
+
+    <section class="slide dark" id="arquitectura" data-title="Arquitectura">
+      <div class="section-head">
+        <p class="eyebrow">Como se conecta</p>
+        <h2>La app cliente consume servicios de Appwrite por SDK o API.</h2>
+      </div>
+      <div class="flow">
+        <button class="flow-node selected" data-flow="web">App web o movil</button>
+        <span class="arrow">-></span>
+        <button class="flow-node" data-flow="sdk">SDK / REST / GraphQL</button>
+        <span class="arrow">-></span>
+        <button class="flow-node" data-flow="appwrite">Appwrite</button>
+        <span class="arrow">-></span>
+        <button class="flow-node" data-flow="services">Servicios backend</button>
+      </div>
+      <div class="flow-detail" id="flowDetail">
+        La pantalla del usuario no necesita implementar todo el backend: envia una acción, por ejemplo "crear una reserva".
+      </div>
+      <div class="diagram-panels">
+        <article><b>Seguridad</b><span>permisos por usuario, equipo, rol o acceso publico.</span></article>
+        <article><b>Escalabilidad</b><span>se puede usar Appwrite Cloud o self-hosted con Docker.</span></article>
+        <article><b>Productividad</b><span>menos codigo repetitivo para login, CRUD, archivos y eventos.</span></article>
+      </div>
+    </section>
+
+    <section class="slide split" id="comparacion" data-title="Comparacion">
+      <div>
+        <p class="eyebrow">¿Por que Appwrite?</p>
+        <h2>Es distinto a presentar solo un gestor de base de datos.</h2>
+        <p>MongoDB Compass o DBeaver ayudan a administrar datos. Appwrite permite explicar como una base se integra dentro de un backend completo para una aplicación real.</p>
+      </div>
+      <div class="compare">
+        <div class="compare-row head"><span>Herramienta</span><span>Enfoque</span><span>Ideal para</span></div>
+        <div class="compare-row strong"><span>Appwrite</span><span>Backend completo</span><span>Proyecto real con auth, datos y realtime</span></div>
+        <div class="compare-row"><span>MongoDB Compass</span><span>GUI de MongoDB</span><span>Explorar y consultar datos</span></div>
+        <div class="compare-row"><span>DBeaver</span><span>Cliente universal</span><span>Administrar bases SQL y varias conexiones</span></div>
+        <div class="compare-row"><span>Firebase</span><span>BaaS cerrado de Google</span><span>Apps realtime muy populares</span></div>
+      </div>
+    </section>
+
+    <section class="slide" id="ventajas" data-title="Ventajas y limites">
+      <div class="section-head">
+        <p class="eyebrow">Evaluación</p>
+        <h2>Ventajas y desventajas de elegir Appwrite.</h2>
+        <p>Como toda plataforma backend, Appwrite acelera el desarrollo, pero también implica tomar decisiones sobre dependencia, permisos y nivel de personalización.</p>
+      </div>
+      <div class="pros-cons">
+        <article>
+          <h3>Ventajas</h3>
+          <ul>
+            <li>Es open source y puede usarse en Appwrite Cloud o self-hosted.</li>
+            <li>Integra base de datos, autenticación, storage, functions y realtime.</li>
+            <li>Permite crear prototipos rápido con consola visual y SDKs.</li>
+            <li>Facilita explicar cómo una base participa en una aplicación real.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Desventajas</h3>
+          <ul>
+            <li>Puede generar dependencia de la plataforma y su forma de trabajar.</li>
+            <li>No reemplaza el diseño cuidadoso del modelo de datos.</li>
+            <li>Las reglas complejas pueden requerir Functions o backend adicional.</li>
+            <li>Una mala configuración de permisos puede exponer información.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide dark" id="automatizacion" data-title="Automatizacion">
+      <div class="section-head">
+        <p class="eyebrow">Reflexión actual</p>
+        <h2>Appwrite e IA: ¿el programador desaparece?</h2>
+        <p>Herramientas como Appwrite y la inteligencia artificial automatizan tareas técnicas, pero no eliminan la necesidad de analizar el problema y tomar buenas decisiones.</p>
+      </div>
+      <div class="automation-grid">
+        <article>
+          <h3>Lo que se automatiza</h3>
+          <ul>
+            <li>Configurar gran parte del backend.</li>
+            <li>Crear login, usuarios y sesiones.</li>
+            <li>Exponer APIs básicas para leer y escribir datos.</li>
+            <li>Manejar permisos, archivos y eventos.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Lo que sigue siendo humano</h3>
+          <ul>
+            <li>Decidir qué tablas crear y por qué.</li>
+            <li>Diseñar permisos según la lógica del sistema.</li>
+            <li>Entender qué necesita el usuario.</li>
+            <li>Evaluar si el modelo de datos está bien diseñado.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="takeaway">La automatización acelera el desarrollo, pero no reemplaza el criterio del programador.</p>
+    </section>
+
+    <section class="slide dark" id="seguridad" data-title="Seguridad">
+      <div class="section-head">
+        <p class="eyebrow">Seguridad y administración</p>
+        <h2>Los datos no solo se guardan: también se controlan.</h2>
+        <p>Appwrite permite definir quién puede leer, crear, modificar o eliminar información. Esto es clave cuando la base de datos se usa desde una aplicación con usuarios reales.</p>
+      </div>
+      <div class="security-grid">
+        <article><b>Usuarios y sesiones</b><span>Auth administra registro, login, recuperación de contraseña y proveedores OAuth.</span></article>
+        <article><b>Permisos</b><span>Cada recurso puede tener reglas de lectura y escritura por usuario, equipo, rol o acceso público.</span></article>
+        <article><b>Validación</b><span>Las columnas definen tipos y campos requeridos para evitar registros incompletos o inconsistentes.</span></article>
+        <article><b>Índices</b><span>Mejoran búsquedas y consultas frecuentes, especialmente cuando crece la cantidad de filas.</span></article>
+      </div>
+    </section>
+
+    <section class="slide" id="proyecto" data-title="Mini proyecto">
+      <div class="section-head">
+        <p class="eyebrow">Mini proyecto</p>
+        <h2>Reserva de recursos del laboratorio</h2>
+        <p>Una aplicación chica: alumnos reservan notebooks, proyectores o salas. Appwrite guarda reservas, valida campos, controla permisos y avisa cambios en tiempo real.</p>
+      </div>
+      <div class="project-board">
+        <article>
+          <h3>Tabla / coleccion <code>reservas</code></h3>
+          <ul>
+            <li><b>alumno</b>: string, requerido</li>
+            <li><b>recurso</b>: enum o string</li>
+            <li><b>fecha</b>: date</li>
+            <li><b>hora</b>: string</li>
+            <li><b>estado</b>: pendiente, confirmado, cancelado</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Permisos</h3>
+          <ul>
+            <li>El alumno crea y lee sus reservas.</li>
+            <li>El docente confirma o cancela.</li>
+            <li>La vista publica puede mostrar horarios ocupados.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Demo</h3>
+          <ul>
+            <li>Crear una reserva desde el formulario.</li>
+            <li>Buscar por alumno o recurso.</li>
+            <li>Mostrar el documento JSON generado.</li>
+            <li>Explicar el evento realtime.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide demo-slide" id="demo" data-title="Demo">
+      <div class="section-head">
+        <p class="eyebrow">Interactivo</p>
+        <h2>Demo simulada: crear y consultar documentos</h2>
+      </div>
+      <div class="demo-grid">
+        <form class="demo-form" id="reservationForm">
+          <label>Alumno
+            <input name="student" value="Belén" autocomplete="off" required>
+          </label>
+          <label>Recurso
+            <select name="resource">
+              <option>Notebook 03</option>
+              <option>Proyector</option>
+              <option>Sala multimedia</option>
+              <option>Router de practica</option>
+            </select>
+          </label>
+          <label>Fecha
+            <input name="date" type="date" value="2026-06-08" required>
+          </label>
+          <label>Hora
+            <input name="time" type="time" value="10:00" required>
+          </label>
+          <div class="form-actions">
+            <button class="primary" type="submit">Crear documento</button>
+            <button class="secondary" type="button" id="resetDemo">Reiniciar</button>
+          </div>
+        </form>
+        <div class="demo-table-card">
+          <div class="table-toolbar">
+            <input id="searchBox" placeholder="Buscar alumno o recurso" autocomplete="off">
+            <span id="docCount">0 docs</span>
+          </div>
+          <div class="data-table" id="dataTable"></div>
+        </div>
+        <div class="code-card">
+          <h3>Documento JSON</h3>
+          <pre><code id="jsonOutput"></code></pre>
+        </div>
+        <div class="event-card">
+          <h3>Eventos realtime</h3>
+          <div id="eventLog" class="event-log"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="fuentes" data-title="Fuentes">
+      <div class="section-head">
+        <p class="eyebrow">Respaldo</p>
+        <h2>Informacion verificada</h2>
+        <p>La presentacion usa fuentes oficiales para definir la plataforma y sus servicios.</p>
+      </div>
+      <div class="sources">
+        <a href="https://appwrite.io/docs" target="_blank" rel="noreferrer">Documentacion oficial de Appwrite</a>
+        <a href="https://github.com/appwrite/appwrite" target="_blank" rel="noreferrer">Repositorio GitHub de Appwrite</a>
+        <a href="https://appwrite.io/docs/references/cloud/client-web/databases" target="_blank" rel="noreferrer">Referencia Databases API</a>
+        <a href="https://appwrite.io/docs/products/databases/tables" target="_blank" rel="noreferrer">Documentacion TablesDB</a>
+        <a href="https://appwrite.io/changelog/entry/2025-08-26-2" target="_blank" rel="noreferrer">Changelog TablesDB</a>
+        <a href="https://appwrite.io/docs/products/auth" target="_blank" rel="noreferrer">Producto Auth</a>
+      </div>
+    </section>
+
+    <section class="slide closing" id="cierre" data-title="Cierre">
+      <p class="eyebrow">Conclusión</p>
+      <h2>Appwrite nos pareció una buena elección para presentar porque muestra base de datos aplicada a un proyecto real.</h2>
+      <p>No es solo una herramienta para mirar datos: es una plataforma para construir backend, administrar documentos, autenticar usuarios, guardar archivos y reaccionar a eventos.</p>
+      <p class="members">Gonzalez Loto Maria Belén y Herrera Mariela Verónica</p>
+    </section>
+  </main>
+
+  <aside class="slide-dots" id="slideDots" aria-label="Progreso de diapositivas"></aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
